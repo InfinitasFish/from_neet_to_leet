@@ -43,11 +43,15 @@ class LRUCache:
         self.map = {}
 
         # left - LRU, right - most RU
+        # we need two dummy nodes to not break anything
         self.left = Node(0, 0)
         self.right = Node(0, 0)
+
+        # double link
         self.left.next = self.right
         self.right.prev = self.left
 
+    # remove from linked list by reassigning next and prev pointers of neighbor nodes
     def _remove(self, node):
         prev = node.prev
         next = node.next
@@ -84,7 +88,6 @@ class LRUCache:
             lru = self.left.next
             self._remove(lru)
             del self.map[lru.key]
-
 
 
 s = LRUCache(1)
