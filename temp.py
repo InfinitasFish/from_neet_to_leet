@@ -109,3 +109,8 @@ print([1,2,3][1:2])  # [2]
 # native permutations sort
 perms = [[3,1,2], [2,1,3], [1,2,3], [2,3,1]]
 print(sorted(perms))  # [[1, 2, 3], [2, 1, 3], [2, 3, 1], [3, 1, 2]]
+
+# empty dict bool val
+d = {1: {}}
+print(not d[1])
+print(next(iter(d.keys())))
