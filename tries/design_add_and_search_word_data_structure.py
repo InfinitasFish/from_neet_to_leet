@@ -1,7 +1,48 @@
 from __future__ import annotations
 
 
+# neetcode implementation
+class Trie:
+    def __init__(self):
+        self.children = {}
+        # keep whether it's an end of the word
+        self.word = False
+
+
 class WordDictionary:
+    def __init__(self):
+        # we initialize root as Trie
+        self.tree = Trie()
+
+    def addWord(self, word: str) -> None:
+        cur = self.tree
+        for c in word:
+            if c not in cur.children:
+                cur.children[c] = Trie()
+            cur = cur.children[c]
+
+        cur.word = True
+
+    def search(self, word: str) -> bool:
+
+        def dfs(j, root):
+            cur = root
+            for i in range(j, len(word)):
+                c = word[i]
+                if c in cur.children:
+                    cur = cur.children[c]
+                elif c == '.':
+                    return any(dfs(i + 1, root) for root in cur.children.values())
+                else:
+                    return False
+
+            return cur.word
+
+        return dfs(0, self.tree)
+
+
+# my implementation (faster)
+class WordDictionary_:
 
     def __init__(self):
         self.words = set()
