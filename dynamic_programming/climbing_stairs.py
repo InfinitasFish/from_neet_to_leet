@@ -2,7 +2,7 @@ from __future__ import annotations
 from math import comb
 
 
-class Solution_:
+class Solution__:
     def climbStairs(self, n: int) -> int:
         # education purposes, O(2^n), time limit exceeds
         count = 0
@@ -22,7 +22,7 @@ class Solution_:
         return count
 
 
-class Solution:
+class Solution_:
     def climbStairs(self, n: int) -> int:
         # if we write down possible combinations,
         # we can see the use of binomial coefficient
@@ -35,6 +35,19 @@ class Solution:
             count += ways
 
         return count
+
+
+class Solution:
+    def climbStairs(self, n: int) -> int:
+        # using standard dp logic, bottom-up approach
+
+        one, two = 1, 1
+        for i in range(n - 1):
+            temp = one
+            one = one + two
+            two = temp
+
+        return one
 
 
 s = Solution()

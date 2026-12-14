@@ -6,11 +6,15 @@ class Solution:
         if len(nums) == 0:
             return [[]]
 
+        # go to the base case first
         perms = self.permute(nums[1:])
         res = []
+        # for each permutation
         for p in perms:
+            # in each possible place
             for i in range(len(p) + 1):
                 p_copy = p.copy()
+                # add first element while backtracking
                 p_copy.insert(i, nums[0])
                 res.append(p_copy)
 
