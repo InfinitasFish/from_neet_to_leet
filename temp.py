@@ -114,3 +114,7 @@ print(sorted(perms))  # [[1, 2, 3], [2, 1, 3], [2, 3, 1], [3, 1, 2]]
 d = {1: {}}
 print(not d[1])
 print(next(iter(d.keys())))
+
+# slice with left index negative
+print([1,2,3,4,5][:1-2])  # [1,2,3,4]
+print([1,2,3,4,5][:0])  # []
